@@ -72,7 +72,7 @@ const User = {
 };
 
 /** Default `baseUrl` for Notti's SaaS mode. Self-hosted deployments must pass their own. */
-const SAAS_BASE_URL = 'https://app.zeepnotti.app';
+const SAAS_BASE_URL = 'https://app.notti.dev';
 
 export interface InitializeOptions {
   /**
