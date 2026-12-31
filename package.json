@@ -70,7 +70,7 @@
     "@eslint/eslintrc": "^3.3.5",
     "@eslint/js": "^10.0.1",
     "@expo/config-plugins": "^57.0.9",
-    "@jest/globals": "^29.7.0",
+    "@jest/globals": "^30.5.2",
     "@react-native/babel-preset": "0.85.0",
     "@react-native/eslint-config": "0.85.0",
     "@react-native/jest-preset": "0.85.0",
