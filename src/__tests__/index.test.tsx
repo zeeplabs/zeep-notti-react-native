@@ -81,7 +81,7 @@ describe('Notti facade', () => {
     expect(mockInitialize).toHaveBeenCalledWith(
       'app-1',
       'key-1',
-      'https://app.zeepnotti.app',
+      'https://app.notti.dev',
       '0.4.0'
     );
   });
@@ -91,7 +91,7 @@ describe('Notti facade', () => {
     expect(mockInitialize).toHaveBeenCalledWith(
       'app-1',
       'key-1',
-      'https://app.zeepnotti.app',
+      'https://app.notti.dev',
       '0.4.0'
     );
   });
