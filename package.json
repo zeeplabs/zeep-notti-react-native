@@ -78,7 +78,7 @@
     "@types/node": "^24.0.0",
     "@types/react": "^19.3.0",
     "commitlint": "^21.0.2",
-    "del-cli": "^7.0.0",
+    "del-cli": "^8.0.1",
     "eslint": "^9.39.4",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-ft-flow": "^3.0.11",
