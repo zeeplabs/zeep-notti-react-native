@@ -8,7 +8,9 @@ final class DefaultNottiNativeSDK: NottiNativeSDK {
 
   var deviceId: String? { nil }
 
-  func initialize(appId: String, clientKey: String, baseUrl: String?, sdkName: String, sdkVersion: String) {}
+  func initialize(
+    appId: String, clientKey: String, baseUrl: String?, opensInAppURLs: Bool, sdkName: String, sdkVersion: String
+  ) {}
   func login(_ externalUserId: String) {}
   func logout() {}
   func addTags(_ tags: [String: String]) {}

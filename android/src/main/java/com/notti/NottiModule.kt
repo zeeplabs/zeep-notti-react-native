@@ -169,7 +169,8 @@ internal class NottiAdapter(
   }
 
   fun removeTags(keys: ReadableArray?) {
-    native.removeTags(keys?.toArrayList()?.map { it.toString() } ?: emptyList())
+    // Same as iOS: keep only string keys. `toString()` would turn a stray number into "1.0" and remove the wrong tag.
+    native.removeTags(keys?.toArrayList()?.filterIsInstance<String>() ?: emptyList())
   }
 
   fun setSubscription(enabled: Boolean) {

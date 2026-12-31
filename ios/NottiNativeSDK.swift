@@ -26,7 +26,8 @@ struct NottiNativeSubscription {
 /// adapter talks to this protocol: production uses `DefaultNottiNativeSDK`, tests inject a fake and
 /// check the adapter's own mapping and lifecycle (SDK behavior is tested in `zeep-notti-ios-sdk`).
 protocol NottiNativeSDK: AnyObject {
-  func initialize(appId: String, clientKey: String, baseUrl: String?, sdkName: String, sdkVersion: String)
+  func initialize(
+    appId: String, clientKey: String, baseUrl: String?, opensInAppURLs: Bool, sdkName: String, sdkVersion: String)
   func login(_ externalUserId: String)
   func logout()
   func addTags(_ tags: [String: String])

@@ -64,8 +64,9 @@ public class NottiImpl: NSObject {
 
   @objc(initialize:clientKey:baseUrl:sdkVersion:)
   public func initialize(_ appId: String, clientKey: String, baseUrl: String, sdkVersion: String) {
+    // AD-004: the host owns link handling, so the SDK must never open an In-App URL on the wrapper's behalf.
     native.initialize(
-      appId: appId, clientKey: clientKey, baseUrl: baseUrl,
+      appId: appId, clientKey: clientKey, baseUrl: baseUrl, opensInAppURLs: false,
       sdkName: NottiImpl.sdkName, sdkVersion: sdkVersion)
   }
 

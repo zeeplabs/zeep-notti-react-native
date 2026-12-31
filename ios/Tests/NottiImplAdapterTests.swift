@@ -26,7 +26,7 @@ final class NottiImplAdapterTests: XCTestCase {
       fake.calls,
       [.initialize(
         appId: "app-fixture", clientKey: "key-fixture", baseUrl: "https://example.invalid",
-        sdkName: "react-native", sdkVersion: "9.9.9")])
+        opensInAppURLs: false, sdkName: "react-native", sdkVersion: "9.9.9")])
   }
 
   func testInitializeForwardsAnEmptySdkVersionUntouched() {
@@ -36,7 +36,18 @@ final class NottiImplAdapterTests: XCTestCase {
       fake.calls,
       [.initialize(
         appId: "app-fixture", clientKey: "key-fixture", baseUrl: "https://example.invalid",
-        sdkName: "react-native", sdkVersion: "")])
+        opensInAppURLs: false, sdkName: "react-native", sdkVersion: "")])
+  }
+
+  /// AD-004: the host owns link handling. `NottiSDK` opens In-App URLs unless told not to, so a
+  /// regression here would open links inside an integrator's app with nothing else noticing.
+  func testInitializeNeverLetsTheSdkOpenInAppUrls() {
+    impl.initialize("app-fixture", clientKey: "key-fixture", baseUrl: "https://example.invalid", sdkVersion: "9.9.9")
+
+    guard case let .initialize(_, _, _, opensInAppURLs, _, _)? = fake.calls.first else {
+      return XCTFail("initialize was not forwarded")
+    }
+    XCTAssertFalse(opensInAppURLs)
   }
 
   func testLoginAndLogoutForward() {
