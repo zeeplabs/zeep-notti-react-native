@@ -1,7 +1,7 @@
 # iOS on the Native SDK Tasks
 
 **Design**: `.specs/features/ios-native-sdk/design.md` (approved by Julio, 2026-10-31)
-**Status**: T1-T10 implemented on `feat/ios-native-sdk` (T1-T9 2026-11-05, T10 2026-11-06). `NottiSDK` and `NottiSDKExtension` 0.2.0 are on the CocoaPods trunk (EXT-2 done); T11 is Julio's device run.
+**Status**: T1-T10 implemented and committed on `main` (T1-T9 2026-11-05, T10 2026-11-06). `NottiSDK` and `NottiSDKExtension` 0.2.0 are on the CocoaPods trunk (EXT-2 done); T11 is partial (2026-12-31, see `validation.md`).
 
 ---
 
@@ -28,10 +28,11 @@
 
 | ID | What | Owner | Blocks |
 | --- | --- | --- | --- |
-| EXT-1 | `NottiSDK` 0.2.0 in `zeep-notti-ios-sdk`: `@_spi(Wrapper)` initialize with `sdkName` and `sdkVersion` (G4, AD-024 there). Spec lives in that repo. Status 2026-10-31: implemented on branch `feat/wrapper-support` (T1-T6), not released. | iOS SDK repo | T2 (compiles against a `:path` checkout of the branch), T10 (published version) |
-| EXT-2 | `NottiSDK` 0.2.0 and `NottiSDKExtension` 0.2.0 on the CocoaPods trunk before the cutoff (G3) | Julio (`pod trunk push`) | T10 |
-| EXT-3 | Report to the iOS SDK repo: `NottiSDK.Notti` does not compile for CocoaPods Swift consumers (Obj-C class `NottiSDK` shadows the module). Status 2026-10-31: done; fixed there by renaming the class to `NottiSDKFacade` (AD-023), on `feat/wrapper-support`. | iOS SDK repo | nothing (this repo never qualifies) |
-| HF-1 | Hotfix `fix/ios-use-frameworks-swift-header` (0.8.1) merged to `main`: `Notti.mm` header import + CI `use_frameworks!` legs | Julio (merge, release) | T1 (branch from `main` after it) |
+| EXT-1 | `NottiSDK` 0.2.0 in `zeep-notti-ios-sdk`: `@_spi(Wrapper)` initialize with `sdkName` and `sdkVersion` (G4, AD-024 there). Spec lives in that repo. **Done (2026-12-31)**: `wrapper-support` (PRs #23 and #24) is on that repo's `main`; the hook and the `NottiSDKFacade` rename are in its CHANGELOG 0.2.0 (source: that repo's agent, read-only report; its tests were not re-run). | iOS SDK repo | nothing |
+| EXT-2 | `NottiSDK` 0.2.0 and `NottiSDKExtension` 0.2.0 on the CocoaPods trunk before the cutoff (G3). **Done**: both on the trunk since 2026-11-06, with tag and GitHub Release. The trunk also has 0.3.0 (macOS) and has been read-only since 2026-12-02 (iOS SDK AD-022): 0.4.0 exists only on SPM, so via CocoaPods the maximum is 0.3.0. `Notti.podspec` pins `~> 0.2.0` (resolves 0.2.x, never the macOS 0.3.0). | Julio (done) | nothing |
+| EXT-3 | Report to the iOS SDK repo: `NottiSDK.Notti` does not compile for CocoaPods Swift consumers (Obj-C class `NottiSDK` shadows the module). **Done**: fixed there by renaming the class to `NottiSDKFacade` (AD-023), released in 0.2.0. | iOS SDK repo | nothing (this repo never qualifies) |
+| EXT-4 | An own CocoaPods spec repo for `NottiSDK` versions after 0.3.0 (context.md G3). `zeeplabs/specs` returned 404 [Incerto]; creating it is Julio's decision. Not needed for this feature (pin 0.2.x). Needed before any RN release that requires `NottiSDK` above 0.3.0: an integrator's Podfile cannot see a `:git`/`:tag` that only our example Podfile uses. | Julio (decision) | future RN releases, not T1-T11 |
+| HF-1 | Hotfix `fix/ios-use-frameworks-swift-header` (0.8.1): `Notti.mm` header import + CI `use_frameworks!` legs. **Code is on `main`** (`__has_include` in `Notti.mm`, job `build-ios-frameworks`); no 0.8.1 tag or release: `package.json` and the last tag are 0.8.0. | Julio (release decision) | nothing |
 | B-1 | Local CoreSimulator out of date (`Current version (1174.9.2) is older than build version (1174.21.0)`): no XCTest run and no app launch on this machine until Xcode components are updated | Julio | every `quick` gate, T11 |
 
 ---
