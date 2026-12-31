@@ -131,7 +131,7 @@ To publish a new version, run the following:
 pnpm release
 ```
 
-Before running it, rename the hand-written `## [Unreleased]` section of `CHANGELOG.md` to `## Upgrade notes for X.Y.Z (released)` (the version about to be released) in its own commit, e.g. `docs(changelog): upgrade notes for X.Y.Z`. release-it prepends the generated entries at the top of the file and never touches that section, so skipping this step ships the notes still titled "Unreleased".
+Before running it, rename the hand-written `## [Unreleased]` section of `CHANGELOG.md` to `## Upgrade notes for X.Y.Z (released)` (the version about to be released) in its own commit, e.g. `docs(changelog): upgrade notes for X.Y.Z`. release-it prepends the generated entries at the top of the file and never touches that section, so skipping this step ships the notes still titled "Unreleased". The release workflow copies that section (matched by its exact version) into the GitHub Release body, so the upgrade notes reach integrators there too. While the version is 0.x, breaking changes need no `!` or `BREAKING CHANGE:` footer (it would push release-it to 1.0.0); the upgrade notes are what announce them.
 
 ### Scripts
 
