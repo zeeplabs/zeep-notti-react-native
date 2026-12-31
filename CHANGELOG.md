@@ -1,5 +1,24 @@
 # Changelog
 
+# [0.9.0](https://github.com/zeeplabs/zeep-notti-react-native/compare/v0.8.0...v0.9.0) (2026-12-31)
+
+
+### Bug Fixes
+
+* address 0.9.0 pre-release review findings ([#82](https://github.com/zeeplabs/zeep-notti-react-native/issues/82)) ([faa6934](https://github.com/zeeplabs/zeep-notti-react-native/commit/faa6934957d8fa88a1f2c64ac5c2b2d71c6cc5fa))
+* **ios:** compile with use_frameworks! static and dynamic linkage ([#43](https://github.com/zeeplabs/zeep-notti-react-native/issues/43)) ([354d5c1](https://github.com/zeeplabs/zeep-notti-react-native/commit/354d5c16b518a65b5b994ab7bc70c2d95b7c0d9a))
+* **plugin:** export app.plugin.js for Expo config plugin resolution ([d471da9](https://github.com/zeeplabs/zeep-notti-react-native/commit/d471da9fff2d8e9efa5aba702f59d2cab5bece7b))
+
+
+### Features
+
+* **android:** bridge native SDK events through NottiAdapter ([d5c9bed](https://github.com/zeeplabs/zeep-notti-react-native/commit/d5c9bedd60d3e66dd380aaeefd4e08fa63f10fa4))
+* **android:** forward Codegen calls through NottiAdapter ([1af1b8d](https://github.com/zeeplabs/zeep-notti-react-native/commit/1af1b8d828180c4e883e82a36326701a50cfa3a7))
+* **android:** turn com.notti.NottiBridge into a deprecated shim ([d805370](https://github.com/zeeplabs/zeep-notti-react-native/commit/d805370cd4da37c8a679fad37dc287c06dbc5e1f))
+* default host to app.notti.dev ([#58](https://github.com/zeeplabs/zeep-notti-react-native/issues/58)) ([ef135b6](https://github.com/zeeplabs/zeep-notti-react-native/commit/ef135b6a600dc68fe50d28dd56311729b1eab4d1))
+* **ios:** add the NottiNativeSDK seam over the native SDK ([5ed4728](https://github.com/zeeplabs/zeep-notti-react-native/commit/5ed47281542d93e6eb544936347ce18ef7766fef))
+* **ios:** bridge SDK events and the initial click ([f7db39f](https://github.com/zeeplabs/zeep-notti-react-native/commit/f7db39f233cd21aaa163fe6aee1d1c43f1434a24))
+
 # [0.8.0](https://github.com/zeeplabs/zeep-notti-react-native/compare/v0.7.0...v0.8.0) (2026-10-23)
 
 
