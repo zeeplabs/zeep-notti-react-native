@@ -13,6 +13,13 @@ updates:
     ignore:
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
+      # React Native minor bumps (0.x) change autolinking and the Android
+      # compileSdk setup and break the example builds (0.87 -> 0.89, PR #67).
+      # Upgrade by hand with the upgrading-react-native skill; patch bumps
+      # (0.87.x) still arrive.
+      - dependency-name: "react-native"
+        update-types:
+          ["version-update:semver-major", "version-update:semver-minor"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -23,3 +30,9 @@ updates:
     directory: "/example/android"
     schedule:
       interval: "weekly"
+    ignore:
+      # The example's Gradle wrapper is pinned to what React Native's Gradle
+      # plugin compiles against; 9.9.x broke
+      # :gradle-plugin:settings-plugin:compileKotlin (PRs #57, #62, #64).
+      # Bump it by hand together with a React Native upgrade.
+      - dependency-name: "gradle-wrapper"
