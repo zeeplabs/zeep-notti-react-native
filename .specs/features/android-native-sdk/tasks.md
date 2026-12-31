@@ -1,7 +1,7 @@
 # Android on the Native SDK Tasks
 
 **Design**: `.specs/features/android-native-sdk/design.md` (approved by Julio, 2026-11-04)
-**Status**: Approved (Julio, 2026-11-04)
+**Status**: T1-T10 implemented and merged to `main`; shipped in 0.9.0 (`v0.9.0`, 2026-12-31). T11 is partial (see `validation.md`).
 
 ---
 
