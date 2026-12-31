@@ -57,26 +57,46 @@ const generatedSection = lines
 // merged by heading, since `[Unreleased]` is never renamed to the version
 // number - matching this file's own header's "do not hand-edit past
 // entries" rule by leaving the generated section untouched.
-let unreleasedSection = '';
-for (let i = 0; i < lines.length; i++) {
-  if (/^##\s+\[Unreleased\]/i.test(lines[i])) {
-    let unreleasedEnd = lines.length;
-    for (let j = i + 1; j < lines.length; j++) {
-      if (/^#{1,2}\s/.test(lines[j])) {
-        unreleasedEnd = j;
-        break;
+//
+// The release procedure (CONTRIBUTING.md) renames `## [Unreleased]` to
+// `## Upgrade notes for X.Y.Z (released)` in its own commit BEFORE
+// `pnpm release`, so by the time this runs for X.Y.Z the notes sit under that
+// renamed heading, not `[Unreleased]`. Both are accepted; the renamed one for
+// this exact version wins. Matching only `[Unreleased]` dropped the notes
+// from the GitHub Release body (v0.8.0 shipped without them).
+const escapedVersion = version.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const upgradeNotesRe = new RegExp(
+  `^##\\s+Upgrade notes for v?${escapedVersion}(?:\\s|$)`,
+  'i'
+);
+const unreleasedRe = /^##\s+\[Unreleased\]/i;
+
+function manualSection(matcher) {
+  for (let i = 0; i < lines.length; i++) {
+    if (matcher.test(lines[i])) {
+      let sectionEnd = lines.length;
+      for (let j = i + 1; j < lines.length; j++) {
+        if (/^#{1,2}\s/.test(lines[j])) {
+          sectionEnd = j;
+          break;
+        }
       }
+      return lines
+        .slice(i + 1, sectionEnd)
+        .join('\n')
+        .trim();
     }
-    unreleasedSection = lines
-      .slice(i + 1, unreleasedEnd)
-      .join('\n')
-      .trim();
-    break;
   }
+  return '';
 }
 
+const upgradeNotes = manualSection(upgradeNotesRe);
+const unreleasedSection = upgradeNotes ? '' : manualSection(unreleasedRe);
+
 const sections = [generatedSection];
-if (unreleasedSection) {
+if (upgradeNotes) {
+  sections.push(`### Upgrade notes for ${version}\n\n${upgradeNotes}`);
+} else if (unreleasedSection) {
   sections.push(
     '### Notes carried from CHANGELOG.md\'s "Unreleased" section\n\n' +
       unreleasedSection
