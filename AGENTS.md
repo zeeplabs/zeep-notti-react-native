@@ -80,7 +80,9 @@ the gates that apply, and report failures with the actual output.
   release-it never renames it (see CONTRIBUTING.md).
 - **Public API changes** (`src/index.tsx`, `NativeNotti.ts`, plugin props, integrator setup steps):
   update `README.md` and add upgrade notes under `[Unreleased]` in `CHANGELOG.md`. Breaking changes
-  need `!` + `BREAKING CHANGE:` footer.
+  need `!` + `BREAKING CHANGE:` footer. While the version is 0.x the footer is optional: it would make release-it
+  recommend 1.0.0, so a 0.x breaking change is announced only by the hand-written upgrade notes in `CHANGELOG.md`
+  (which `scripts/extract-changelog-section.js` copies into the GitHub Release body).
 - **Feature work**: non-trivial features follow the spec-driven flow in `.specs/features/<name>/`
   (spec, then design, then tasks, then validation). Keep `STATE.md` decisions in sync. Lessons in
   `LESSONS.md` are machine-maintained; don't hand-edit them.
@@ -107,7 +109,7 @@ The SDK handles device tokens, email, phone and notification payloads of end use
 - Android builds need a JDK; if none is on `PATH`, point `JAVA_HOME` at Android Studio's JBR.
   `pnpm turbo run build:android` drops `JAVA_HOME`; use `cd example && pnpm run build:android`.
 - Every `MockWebServer.takeRequest()` must pass an explicit timeout (lesson L-003).
-- The library manifest does not declare `POST_NOTIFICATIONS`; integrators add it (documented in README).
+- The library manifest does not declare `POST_NOTIFICATIONS` itself, but `notti-android` 0.2.0's manifest does and it merges into the app; integrators only add it to opt out with `tools:node="remove"` (README, CHANGELOG).
 
 ## Agent skills
 

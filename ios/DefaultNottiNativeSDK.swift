@@ -5,12 +5,14 @@ import Foundation
 final class DefaultNottiNativeSDK: NottiNativeSDK {
   static let shared = DefaultNottiNativeSDK()
 
-  func initialize(appId: String, clientKey: String, baseUrl: String?, sdkName: String, sdkVersion: String) {
-    // The host owns link handling: the SDK must not open In-App URLs on the wrapper's behalf (AD-004).
+  func initialize(
+    appId: String, clientKey: String, baseUrl: String?, opensInAppURLs: Bool, sdkName: String, sdkVersion: String
+  ) {
+    // Pass-through: the AD-004 policy (the host owns link handling) is decided by `NottiImpl`, where a test pins it.
     Notti.initialize(
       appId: appId,
       clientKey: clientKey,
-      options: Notti.Options(baseUrl: baseUrl, opensInAppURLs: false),
+      options: Notti.Options(baseUrl: baseUrl, opensInAppURLs: opensInAppURLs),
       sdkName: sdkName,
       sdkVersion: sdkVersion)
   }

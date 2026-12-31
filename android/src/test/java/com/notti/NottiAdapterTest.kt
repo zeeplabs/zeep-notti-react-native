@@ -124,6 +124,13 @@ class NottiAdapterTest {
   }
 
   @Test
+  fun `removeTags drops entries that are not strings, like the iOS adapter`() {
+    adapter.removeTags(JavaOnlyArray.of("plan", 1, true, "tier"))
+
+    assertEquals(listOf(NativeCall("removeTags", listOf(listOf("plan", "tier")))), native.calls)
+  }
+
+  @Test
   fun `removeTags with an empty or null list still reaches the SDK with an empty list`() {
     adapter.removeTags(JavaOnlyArray())
     adapter.removeTags(null)

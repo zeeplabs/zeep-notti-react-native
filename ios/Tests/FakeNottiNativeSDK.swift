@@ -4,7 +4,8 @@ import Foundation
 /// can emit through them, and `liveSubscriptions` counts the ones not yet removed.
 final class FakeNottiNativeSDK: NottiNativeSDK {
   enum Call: Equatable {
-    case initialize(appId: String, clientKey: String, baseUrl: String?, sdkName: String, sdkVersion: String)
+    case initialize(
+      appId: String, clientKey: String, baseUrl: String?, opensInAppURLs: Bool, sdkName: String, sdkVersion: String)
     case login(String)
     case logout
     case addTags([String: String])
@@ -41,8 +42,13 @@ final class FakeNottiNativeSDK: NottiNativeSDK {
     receivedHandlers.count + clickedHandlers.count + deviceIdHandlers.count + inAppClickHandlers.count
   }
 
-  func initialize(appId: String, clientKey: String, baseUrl: String?, sdkName: String, sdkVersion: String) {
-    calls.append(.initialize(appId: appId, clientKey: clientKey, baseUrl: baseUrl, sdkName: sdkName, sdkVersion: sdkVersion))
+  func initialize(
+    appId: String, clientKey: String, baseUrl: String?, opensInAppURLs: Bool, sdkName: String, sdkVersion: String
+  ) {
+    calls.append(
+      .initialize(
+        appId: appId, clientKey: clientKey, baseUrl: baseUrl, opensInAppURLs: opensInAppURLs,
+        sdkName: sdkName, sdkVersion: sdkVersion))
   }
   func login(_ externalUserId: String) { calls.append(.login(externalUserId)) }
   func logout() { calls.append(.logout) }
